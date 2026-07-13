@@ -1,0 +1,23 @@
+spring:
+  data:
+    mongodb:
+      uri: mongodb://localhost:27017/tasktracker
+      auto-index-creation: true
+  codec:
+    max-in-memory-size: 10MB
+
+server:
+  port: 8080
+  error:
+    include-message: always
+    include-binding-errors: always
+
+jwt:
+  secret: "mySuperSecretKeyThatIsAtLeast32BytesLong1234567890"
+  expiration: 86400000
+
+logging:
+  level:
+    org.springframework.security: INFO
+    com.example.skillboxsevenapp: DEBUG
+    org.springframework.web: INFO

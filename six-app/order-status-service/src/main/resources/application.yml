@@ -1,0 +1,28 @@
+server:
+  port: 8082
+
+spring:
+  application:
+    name: order-status-service
+  kafka:
+    bootstrap-servers: localhost:9092
+
+    consumer:
+      group-id: order-status-service-group
+      auto-offset-reset: earliest
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.springframework.kafka.support.serializer.JsonDeserializer
+      properties:
+        spring.json.trusted.packages: "com.example.skillboxsixapp.common"
+        spring.json.type.mapping: "orderEvent:com.example.skillboxsixapp.common.OrderEvent,orderStatusEvent:com.example.skillboxsixapp.common.OrderStatusEvent"
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+      properties:
+        spring.json.add.type.headers: true
+
+logging:
+  level:
+    com.example.orderstatusservice: DEBUG
+    org.springframework.kafka: DEBUG
+    root: INFO
