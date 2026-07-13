@@ -8,7 +8,6 @@ import javax.sql.DataSource;
 
 @Configuration
 public class DatabaseConfig {
-
     public DataSource dataSource() {
         DriverManagerDataSource dataSource = new DriverManagerDataSource();
         dataSource.setDriverClassName("org.postgresql.Driver");
